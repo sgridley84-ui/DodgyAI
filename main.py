@@ -23,14 +23,10 @@ def main():
     # Now we can access `args.user_prompt`
     response = client.chat.completions.create(
     model="openrouter/free",
-    messages=[
-        {
-            "role": "user",
-            "content": args.user_prompt,
-        }
-    ],
+    messages = [
+    {"role": "user", "content": args.user_prompt},
+]
 )
-   
     if response.usage == None:
         raise RuntimeError("I didn't get a response usage object. So no response for you!!!")
     
