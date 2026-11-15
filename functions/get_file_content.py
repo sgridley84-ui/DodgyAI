@@ -29,6 +29,7 @@ schema_get_file_content = {
         "name": "get_file_content",
         "description": "Read file contents",
         "parameters": {
+            "required":["file_path": "string"],
             "type": "object",
             "properties": {
                 "directory": {

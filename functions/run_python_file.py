@@ -44,6 +44,8 @@ schema_run_python_file = {
         "name": "run_python_file",
         "description": "Execute Python files with optional arguments",
         "parameters": {
+            "required":["file_path": "string"],
+            "args": "array of items that are strings"
             "type": "object",
             "properties": {
                 "directory": {
