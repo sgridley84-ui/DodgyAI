@@ -1,4 +1,5 @@
 import os
+from config import MAX_CHARS
 
 def get_file_content(working_directory: str, file_path: str) -> str:
     try:
@@ -13,7 +14,6 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         if not os.path.isfile(target_dir):
             return f'Error: File not found or is not a regular file: "{file_path}"'
 
-        MAX_CHARS = 10_000
         with open(target_dir, "r") as f:
             file_content_string = f.read(MAX_CHARS)
             if f.read(1):
@@ -23,20 +23,26 @@ def get_file_content(working_directory: str, file_path: str) -> str:
     except Exception as e:
         return f"Error: {e}"
 
+
+
+
+
+
+
 schema_get_file_content = {
     "type": "function",
     "function": {
         "name": "get_file_content",
-        "description": "Read file contents",
+        "description": f"Retrieves the content of a specified file within the working directory",
         "parameters": {
-            "required":["file_path": "string"],
             "type": "object",
             "properties": {
-                "directory": {
+                "file_path": {
                     "type": "string",
-                    "description": "Directory path to the file that is to be read, relative to the working directory (default is the working directory itself)",
+                    "description": "Path to the file to read, relative to the working directory",
                 },
             },
+            "required": ["file_path"],
         },
     },
 }

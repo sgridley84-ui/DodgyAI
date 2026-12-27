@@ -30,19 +30,20 @@ schema_write_file = {
     "type": "function",
     "function": {
         "name": "write_file",
-        "description": "Write or overwrite files",
+        "description": "Writes text content to a specified file within the working directory (overwriting if the file exists)",
         "parameters": {
-            "required":["file_path": "string",
-                        "content": "string"],
             "type": "object",
             "properties": {
-                "file_path",
-                "content",
-                "directory": {
+                "file_path": {
                     "type": "string",
-                    "description": "Directory path to the file that is to be overwritten (or the desired location of the fiel that is to be written), relative to the working directory (default is the working directory itself)",
+                    "description": "Path to the file to write, relative to the working directory",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Text content to write to the file",
                 },
             },
+            "required": ["file_path", "content"],
         },
     },
 }
